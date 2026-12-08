@@ -182,3 +182,152 @@
     border-right-color: var(--border);
   }
 }
+
+
+
+/* Purple comet cursor trail */
+.comet-cursor-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  width: 100%;
+  height: 100%;
+}
+
+@media (pointer: coarse) {
+  .comet-cursor-canvas {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .comet-cursor-canvas {
+    display: none;
+  }
+}
+
+
+
+/* Clean project rows: complete screenshots without cropping */
+.project-list { display: grid; gap: 24px; }
+.project-row { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); align-items: center; gap: 32px; padding: 24px; border: 1px solid rgba(255,255,255,.09); border-radius: 18px; background: rgba(18,24,43,.62); transition: border-color .25s ease; }
+.project-row:hover { border-color: rgba(167,139,250,.36); }
+.project-preview { min-width: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 10px; background: #101522; }
+.project-preview img { display: block; width: 100%; height: auto; max-height: 320px; object-fit: contain; }
+.project-details { min-width: 0; }
+.project-eyebrow { font-size: 12px; letter-spacing: .08em; color: #a78bfa; }
+.project-heading { margin-top: 12px; color: #f8fafc; font-size: clamp(20px, 2.1vw, 26px); font-weight: 700; line-height: 1.3; }
+.project-summary { margin-top: 12px; color: #a6afc1; font-size: 14px; line-height: 1.75; }
+.project-technologies { margin-top: 15px; color: #c4b5fd; font-size: 12px; line-height: 1.8; }
+.project-actions { display: flex; flex-wrap: wrap; gap: 12px 22px; margin-top: 20px; }
+.project-actions a { display: inline-flex; align-items: center; gap: 7px; color: #e2e8f0; font-size: 13px; text-decoration: none; transition: color .2s ease; }
+.project-actions a:hover { color: #a78bfa; }
+.project-actions a:focus-visible, .project-preview:focus-visible { outline: 2px solid #a78bfa; outline-offset: 3px; }
+@media (max-width: 767px) { .project-row { grid-template-columns: minmax(0,1fr); gap: 18px; padding: 16px; } .project-preview img { max-height: none; } }
+@media (prefers-reduced-motion: reduce) { .project-row, .project-actions a { transition: none; } }
+
+/* Responsive toolbox, experience, education and certifications */
+.toolbox-shell { min-width:0; }
+.toolbox-tabs { display:flex; flex-wrap:wrap; gap:9px; margin-bottom:25px; }
+.toolbox-tab { cursor:pointer; flex:0 0 auto; padding:11px 15px; border:1px solid rgba(255,255,255,.12); border-radius:11px; color:#aeb8ce; background:rgba(18,24,43,.78); font-size:13px; font-weight:550; transition:background .2s,border-color .2s,color .2s; }
+.toolbox-tab:hover { border-color:rgba(167,139,250,.5); color:#f5f3ff; }
+.toolbox-tab.is-active { border-color:rgba(167,139,250,.65); background:rgba(139,92,246,.18); color:#e9d5ff; }
+.toolbox-topline { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:15px; font-size:13px; color:#a78bfa; }
+.toolbox-topline span:last-child { color:#8f9ab2; }
+.toolbox-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:13px; }
+.toolbox-item { min-width:0; min-height:120px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:13px; text-align:center; padding:16px 10px; border:1px solid rgba(255,255,255,.09); border-radius:15px; background:rgba(18,24,43,.7); color:#e2e8f0; font-size:13px; overflow-wrap:anywhere; transition:border-color .2s,transform .2s; }
+.toolbox-item:hover { border-color:rgba(167,139,250,.4); transform:translateY(-2px); }
+.toolbox-icon { height:40px; width:48px; display:flex; align-items:center; justify-content:center; }
+.tool-icon-img { width:39px; height:39px; object-fit:contain; }
+.experience-timeline { position:relative; display:grid; gap:18px; padding-left:24px; }
+.experience-timeline:before { content:''; position:absolute; left:7px; top:13px; bottom:20px; width:1px; background:linear-gradient(#a78bfa,rgba(167,139,250,.12)); }
+.experience-entry { position:relative; min-width:0; }
+.experience-dot { position:absolute; left:-23px; top:28px; width:13px; height:13px; border:3px solid #a78bfa; background:#080b15; border-radius:50%; z-index:1; }
+.experience-panel,.education-card,.cert-row { border:1px solid rgba(255,255,255,.1); background:rgba(18,24,43,.7); border-radius:17px; }
+.experience-panel { padding:24px 27px; }
+.experience-head { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.experience-date,.education-date { color:#b9a5f5; font-size:13px; }
+.experience-index { color:#666e88; font-family:monospace; font-size:13px; }
+.experience-heading { display:flex; align-items:center; gap:12px; margin-top:11px; }
+.experience-heading h3 { font-weight:650; font-size:19px; line-height:1.4; color:#f1f5f9; }
+.experience-company { color:#cbd5e1; margin-top:7px; padding-left:32px; font-size:14px; }
+.experience-description { color:#9daac1; line-height:1.75; margin-top:12px; padding-left:32px; font-size:14px; }
+.education-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:17px; }
+.education-card { min-width:0; display:flex; align-items:flex-start; gap:17px; padding:25px; }
+.education-icon { flex:0 0 auto; width:43px; height:43px; display:grid; place-items:center; border:1px solid rgba(167,139,250,.25); border-radius:12px; color:#b9a5f5; background:rgba(139,92,246,.09); }
+.education-body { flex:1; min-width:0; }
+.education-body h3 { font-size:18px; line-height:1.4; font-weight:650; margin-top:10px; }
+.education-college { font-size:14px; line-height:1.65; color:#b4c0d1; margin-top:9px; }
+.education-score { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:19px; padding-top:14px; border-top:1px solid rgba(255,255,255,.09); font-size:13px; }
+.education-score span { color:#96a2b8; }.education-score strong { color:#c4b5fd; font-weight:650; }
+.cert-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.cert-row { display:flex; align-items:center; gap:16px; min-width:0; padding:17px 19px; }
+.cert-provider { flex:0 0 auto; width:49px; height:49px; display:grid; place-items:center; background:rgba(139,92,246,.12); color:#c4b5fd; border:1px solid rgba(167,139,250,.25); border-radius:12px; font-size:12px; font-weight:750; letter-spacing:.02em; }
+.cert-details { flex:1; min-width:0; }.cert-issuer { color:#a78bfa; font-size:12px; }.cert-details h3 { font-size:14px; font-weight:600; line-height:1.55; margin-top:3px; overflow-wrap:anywhere; }
+.cert-award { flex:0 0 auto; color:#747e98; }
+@media (max-width:767px) {
+  .toolbox-tabs { flex-wrap:nowrap; overflow-x:auto; overscroll-behavior-x:contain; scrollbar-width:thin; padding-bottom:8px; margin-right:-10px; }
+  .toolbox-tab { min-height:44px; }
+  .toolbox-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+  .toolbox-item { min-height:108px; padding:13px 7px; }
+  .education-grid,.cert-list { grid-template-columns:minmax(0,1fr); }
+  .education-card { padding:18px; gap:12px; }
+  .experience-panel { padding:19px 17px; }
+  .experience-heading h3 { font-size:16px; }
+  .experience-company,.experience-description { padding-left:0; }
+  .cert-row { padding:14px; gap:12px; }
+}
+@media (max-width:350px) { .toolbox-item { font-size:12px; } .education-icon { width:36px; height:36px; } .cert-provider { width:42px; height:42px; } }
+@media (prefers-reduced-motion:reduce) { .toolbox-item,.toolbox-tab { transition:none; } .toolbox-item:hover { transform:none; } }
+
+/* Keep technology logos visible on dark cards */
+.tool-icon-wrapper {
+  width: 58px;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  border-radius: 14px;
+  background: #ffffff;
+}
+
+.tool-icon-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.tool-icon-wrapper {
+  width: 58px;
+  height: 58px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+
+/* Certification PNGs: local files, contained without cropping */
+.cert-provider { overflow: hidden; background: #ffffff; border-color: rgba(255,255,255,.18); }
+.cert-logo { display: block; width: 100%; height: 100%; padding: 5px; object-fit: contain; }
+
+/* Certification logos — clean white background */
+.cert-provider {
+  background: #ffffff;
+  border: none;
+  border-radius: 12px;
+  overflow: hidden;
+  padding: 5px;
+}
+
+.cert-provider img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 8px;
+}

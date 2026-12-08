@@ -1,7 +1,8 @@
 import { useState, useEffect, useRef } from 'react'
 import { motion } from 'motion/react'
-import { ArrowDown, ArrowRight, ArrowUpRight, BriefcaseBusiness, Code2, Download, ExternalLink, Github, Linkedin, Mail, Menu, X } from 'lucide-react'
-
+import { ArrowDown, ArrowRight, ArrowUpRight, BriefcaseBusiness, GraduationCap, Award, Code2, Download, ExternalLink, Github, Linkedin, Mail, Menu, X } from 'lucide-react'
+import CometCursor from "./CometCursor";
+import "./App.css";
 
 // Replace these placeholders with your verified profile URLs before publishing.
 const profile = {
@@ -35,6 +36,65 @@ const internships = [
  {role:'Software Development Intern',company:'VXL IT Solutions',date:'Jul 2023 – Aug 2023',description:'Developed and tested a To-Do List application, implementing task management features and debugging functionality.'},
 ]
 const certifications = ['NPTEL — Programming in Python (90%, Elite)','Google AI Professional Certificate','IBM SkillsBuild — AI Fundamentals','TestGorilla — English Proficiency (99th percentile, 2026)','TCS iON — Career Edge: Young Professional']
+
+// Technology logo URLs use Devicon assets; unknown technologies show a consistent code icon.
+const skillLogos = {
+  'Python':'python/python-original.svg','Java':'java/java-original.svg','JavaScript':'javascript/javascript-original.svg',
+  'React.js':'react/react-original.svg','HTML5':'html5/html5-original.svg','CSS3':'css3/css3-original.svg',
+  'Bootstrap':'bootstrap/bootstrap-original.svg','Tailwind CSS':'tailwindcss/tailwindcss-original.svg',
+  'Node.js':'nodejs/nodejs-original.svg','Express.js':'express/express-original.svg',
+  'Django':'django/django-plain.svg','Flask':'flask/flask-original.svg',
+  'MySQL':'mysql/mysql-original.svg','MongoDB':'mongodb/mongodb-original.svg',
+  'DynamoDB':'dynamodb/dynamodb-original.svg','SQLite':'sqlite/sqlite-original.svg',
+  'AWS Lambda':'amazonwebservices/amazonwebservices-plain-wordmark.svg',
+  'Amazon API Gateway':'amazonwebservices/amazonwebservices-plain-wordmark.svg',
+  'Amazon S3':'amazonwebservices/amazonwebservices-plain-wordmark.svg',
+  'Amazon Cognito':'amazonwebservices/amazonwebservices-plain-wordmark.svg',
+  'AWS Amplify':'amazonwebservices/amazonwebservices-plain-wordmark.svg',
+  'Amazon EC2':'amazonwebservices/amazonwebservices-plain-wordmark.svg',
+  'AWS IAM':'amazonwebservices/amazonwebservices-plain-wordmark.svg',
+  'Git':'git/git-original.svg','GitHub':'github/github-original.svg',
+  'Pandas':'pandas/pandas-original.svg','NumPy':'numpy/numpy-original.svg',
+  'Scikit-learn':'scikitlearn/scikitlearn-original.svg','TensorFlow':'tensorflow/tensorflow-original.svg',
+  'OpenCV':'opencv/opencv-original.svg','Matplotlib':'matplotlib/matplotlib-original.svg',
+  'VS Code':'vscode/vscode-original.svg','Postman':'postman/postman-original.svg',
+};
+
+function SkillIcon({ name }) {
+  const [failed, setFailed] = useState(false);
+  const logo = skillLogos[name];
+
+  return (
+    <div className="tool-icon-wrapper">
+      {logo && !failed ? (
+        <img
+          src={
+            "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/" +
+            logo
+          }
+          alt=""
+          loading="lazy"
+          onError={() => setFailed(true)}
+          className="tool-icon-img"
+        />
+      ) : (
+        <Code2
+          size={29}
+          aria-hidden="true"
+          className="text-violet-300"
+        />
+      )}
+    </div>
+  );
+}
+
+const certificateProviders = [
+  {provider:'NPTEL',logo:'/certifications/nptel.png'},
+  {provider:'Google',logo:'/certifications/google.png'},
+  {provider:'IBM SkillsBuild',logo:'/certifications/ibm.png'},
+  {provider:'TestGorilla',logo:'/certifications/testgorilla.png'},
+  {provider:'TCS iON',logo:'/certifications/tcs-ion.png'},
+];
 
 const nav = ['About','Skills','Projects','Experience','Education','Certifications','Contact']
 function Reveal({children,className=''}){return <motion.div initial={{opacity:0,y:22}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.12}} transition={{duration:.55}} className={className}>{children}</motion.div>}
@@ -111,8 +171,8 @@ function PixelCat() {
   )
 }
 
-function App(){const [menuOpen,setMenuOpen]=useState(false);return <div className="min-h-screen bg-[#080b15] text-slate-100"><div className="pointer-events-none fixed inset-0 bg-grid opacity-40"/><Snowfall/><div className="relative"><header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-[#080b15]/85 backdrop-blur-xl"><div className="mx-auto max-w-6xl px-5 sm:px-8 h-18 flex items-center justify-between"><a href="#home" className="inline-flex items-center gap-2 font-bold text-xl tracking-tight" aria-label="Jh home"><PixelCat/><span className="inline-flex items-center">Jh<span className="text-violet-400 text-[10px] ml-[2px]">♥</span></span></a><nav className="hidden lg:flex items-center gap-6">{nav.map(item=><a key={item} href={'#'+item.toLowerCase()} className="text-sm text-slate-300 hover:text-white transition">{item}</a>)}</nav><button className="lg:hidden p-2" aria-label={menuOpen?'Close menu':'Open menu'} aria-expanded={menuOpen} onClick={()=>setMenuOpen(!menuOpen)}>{menuOpen?<X/>:<Menu/>}</button></div>{menuOpen&&<nav className="lg:hidden px-5 pb-5 grid gap-3">{nav.map(item=><a key={item} href={'#'+item.toLowerCase()} onClick={()=>setMenuOpen(false)} className="py-2 text-slate-300">{item}</a>)}</nav>}</header>
-<main className="mx-auto max-w-6xl px-5 sm:px-8 pt-[72px]"><section id="home" className="min-h-[80vh] flex items-center py-24"><div className="grid lg:grid-cols-[1.4fr_.8fr] gap-12 items-center w-full"><Reveal className="max-w-4xl"><div className="inline-flex items-center gap-2 rounded-full border border-emerald-400/25 bg-emerald-400/10 px-4 py-2 text-emerald-300 text-xs sm:text-sm mb-8"><span className="h-2 w-2 rounded-full bg-emerald-400"/>Open to Work — Immediate Joiner</div><p className="text-lg sm:text-xl text-slate-400 mb-3">Hi, I'm {profile.name} <span aria-hidden="true">👋</span></p><h1 className="text-5xl sm:text-7xl lg:text-8xl font-extrabold tracking-tight leading-[1.08]">Building ideas<br/>into <span className="gradient-text">real software.</span></h1><p className="text-slate-400 text-lg sm:text-xl mt-8 max-w-2xl leading-relaxed">Software Engineer | Full-Stack Developer. MCA 2026 graduate building practical applications with Python, JavaScript, React, Node.js, and AWS.</p><div className="mt-10 flex flex-wrap gap-3"><a href="#projects" className="inline-flex items-center gap-2 bg-violet-500 hover:bg-violet-400 text-white rounded-xl px-6 py-3 font-semibold transition">Explore projects <ArrowRight size={18}/></a><a
+function App(){const [menuOpen,setMenuOpen]=useState(false);const [activeSkill,setActiveSkill]=useState(Object.keys(skills)[0]);return <div className="min-h-screen bg-[#080b15] text-slate-100"><div className="pointer-events-none fixed inset-0 bg-grid opacity-40"/><Snowfall/><CometCursor/><div className="relative"><header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-[#080b15]/85 backdrop-blur-xl"><div className="mx-auto max-w-6xl px-5 sm:px-8 h-18 flex items-center justify-between"><a href="#home" className="inline-flex items-center gap-2 font-bold text-xl tracking-tight" aria-label="Jh home"><PixelCat/><span className="inline-flex items-center">Jh<span className="text-violet-400 text-[10px] ml-[2px]">♥</span></span></a><nav className="hidden lg:flex items-center gap-6">{nav.map(item=><a key={item} href={'#'+item.toLowerCase()} className="text-sm text-slate-300 hover:text-white transition">{item}</a>)}</nav><button className="lg:hidden p-2" aria-label={menuOpen?'Close menu':'Open menu'} aria-expanded={menuOpen} onClick={()=>setMenuOpen(!menuOpen)}>{menuOpen?<X/>:<Menu/>}</button></div>{menuOpen&&<nav className="lg:hidden px-5 pb-5 grid gap-3">{nav.map(item=><a key={item} href={'#'+item.toLowerCase()} onClick={()=>setMenuOpen(false)} className="py-2 text-slate-300">{item}</a>)}</nav>}</header>
+<main className="mx-auto max-w-6xl px-5 sm:px-8 pt-[72px]"><section id="home" className="min-h-[80vh] flex items-center py-24"><div className="grid lg:grid-cols-[1.4fr_.8fr] gap-5 lg:gap-12 items-center w-full"><Reveal className="max-w-4xl"><div className="inline-flex items-center gap-2 rounded-full border border-emerald-400/25 bg-emerald-400/10 px-4 py-2 text-emerald-300 text-xs sm:text-sm mb-8"><span className="h-2 w-2 rounded-full bg-emerald-400"/>Open to Work — Immediate Joiner</div><p className="text-lg sm:text-xl text-slate-400 mb-3">Hi, I'm {profile.name} <span aria-hidden="true">👋</span></p><h1 className="text-5xl sm:text-7xl lg:text-8xl font-extrabold tracking-tight leading-[1.08]">Building ideas<br/>into <span className="gradient-text">real software.</span></h1><p className="text-slate-400 text-lg sm:text-xl mt-8 max-w-2xl leading-relaxed">Software Engineer | Full-Stack Developer. MCA 2026 graduate building practical applications with Python, JavaScript, React, Node.js, and AWS.</p><div className="mt-10 flex flex-wrap justify-center lg:justify-start gap-3"><a href="#projects" className="inline-flex items-center gap-2 bg-violet-500 hover:bg-violet-400 text-white rounded-xl px-6 py-3 font-semibold transition">Explore projects <ArrowRight size={18}/></a><a
   href="/Behara_Sai_Abhilash_Resume.pdf"
   download="Behara_Sai_Abhilash_Resume.pdf"
   type="application/pdf"
@@ -120,12 +180,36 @@ function App(){const [menuOpen,setMenuOpen]=useState(false);return <div classNam
 >
   Download Resume
   <Download size={18} />
-</a></div><div className="flex gap-5 mt-10 text-slate-400">{profile.github&&<a aria-label="GitHub" href={profile.github} target="_blank" rel="noopener noreferrer" className="hover:text-white"><Github/></a>}{profile.linkedin&&<a aria-label="LinkedIn" href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-white"><Linkedin/></a>}{profile.email&&<a aria-label="Email" href={'mailto:'+profile.email} className="hover:text-white"><Mail/></a>}</div></Reveal><Reveal className="relative mx-auto w-full max-w-sm lg:max-w-none"><div className="absolute -inset-4 rounded-[2.5rem] bg-violet-500/20 blur-3xl"/><img src="/portrait.webp" alt="Professional portrait of Behara Sai Abhilash" className="relative w-full aspect-[4/5] object-cover object-top rounded-[2rem] border border-violet-400/30 shadow-2xl shadow-violet-950/40"/></Reveal></div></section>
-<Section id="about" kicker="01 / About" title="A little about me"><Reveal className="grid md:grid-cols-[1.5fr_1fr] gap-8"><p className="text-slate-300 text-lg leading-8">I'm an MCA 2026 graduate and aspiring Software Engineer with hands-on experience in full-stack development, backend technologies, and AWS cloud services. I build practical web applications using Python, Java, JavaScript, React, Node.js, and cloud technologies. Through internships and real-world projects, I've developed skills in REST API development, database integration, and cloud deployment. I'm passionate about solving problems, continuously learning, and building reliable software solutions.</p><div className="glass rounded-2xl p-6 space-y-4"><div><p className="text-xs uppercase tracking-wider text-slate-500">Education</p><p className="font-semibold mt-1">Master of Computer Applications</p></div><div><p className="text-xs uppercase tracking-wider text-slate-500">Graduated</p><p className="font-semibold mt-1">2026 · CGPA 9.03/10</p></div><div><p className="text-xs uppercase tracking-wider text-slate-500">Focus</p><p className="font-semibold mt-1">Full Stack · Backend · Cloud</p></div></div></Reveal></Section>
-<Section id="skills" kicker="02 / Toolbox" title="Technologies I work with"><div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">{Object.entries(skills).map(([category,items])=><Reveal key={category} className="glass rounded-2xl p-6"><Code2 size={22} className="text-violet-400 mb-5"/><h3 className="font-semibold text-lg mb-4">{category}</h3><div className="flex flex-wrap gap-2">{items.map(item=><span key={item} className="rounded-lg bg-white/5 border border-white/10 px-3 py-1.5 text-sm text-slate-300">{item}</span>)}</div></Reveal>)}</div></Section>
-<Section id="projects" kicker="03 / Selected work" title="Projects I've built"><div className="grid md:grid-cols-2 gap-5">{projects.map(project=><Reveal key={project.number} className="glass rounded-2xl overflow-hidden flex flex-col hover:border-violet-400/40 transition"><a href={project.demo} target="_blank" rel="noopener noreferrer" aria-label={'Open live demo for '+project.name} className="block overflow-hidden"><img src={project.image} alt={project.name+' application screenshot'} loading="lazy" className="w-full aspect-video object-cover object-top hover:scale-[1.025] transition-transform duration-500"/></a><div className="p-7 flex flex-col flex-1"><div className="flex justify-between items-start"><span className="text-violet-400 text-sm font-mono">{project.number} / {project.type}</span><ArrowUpRight className="text-slate-500"/></div><h3 className="text-2xl font-bold mt-5">{project.name}</h3><p className="text-slate-400 mt-3 leading-7 flex-1">{project.description}</p><div className="flex flex-wrap gap-2 mt-6">{project.stack.map(t=><span key={t} className="text-xs bg-violet-400/10 text-violet-200 px-3 py-1.5 rounded-full">{t}</span>)}</div><div className="flex flex-wrap gap-5 mt-6"><a className="text-sm inline-flex gap-2 items-center hover:text-violet-300" href={project.github} target="_blank" rel="noopener noreferrer"><Github size={16}/> Source code</a><a className="text-sm inline-flex gap-2 items-center hover:text-violet-300" href={project.demo} target="_blank" rel="noopener noreferrer"><ExternalLink size={16}/> Live demo</a>{project.gallery.length>1&&<a href={project.gallery[1]} target="_blank" rel="noopener noreferrer" className="text-sm text-violet-300 hover:text-white">Extension screenshot ↗</a>}</div></div></Reveal>)}</div></Section>
-<Section id="experience" kicker="04 / Experience" title="Learning by building"><div className="grid md:grid-cols-2 gap-4">{internships.map(item=><Reveal key={item.role} className="glass rounded-2xl p-7"><div className="flex gap-4"><BriefcaseBusiness className="text-violet-400 shrink-0"/><div><p className="text-xs text-violet-300 mb-2">{item.date}</p><h3 className="text-xl font-semibold">{item.role}</h3><p className="text-slate-200 mt-2">{item.company}</p><p className="text-slate-400 mt-3 leading-7">{item.description}</p></div></div></Reveal>)}</div></Section>
-<Section id="education" kicker="05 / Education" title="Academic background"><div className="grid md:grid-cols-2 gap-4"><Reveal className="glass rounded-2xl p-7"><p className="text-violet-300 text-sm">Aug 2024 – Jul 2026</p><h3 className="text-xl font-bold mt-3">Master of Computer Applications (MCA)</h3><p className="text-slate-300 mt-2">Andhra Loyola College (Autonomous), Vijayawada</p><p className="text-slate-400 mt-3">CGPA: 9.03 / 10</p></Reveal><Reveal className="glass rounded-2xl p-7"><p className="text-violet-300 text-sm">Nov 2021 – May 2024</p><h3 className="text-xl font-bold mt-3">B.Sc. — Computer Science, Mathematics & Physics</h3><p className="text-slate-300 mt-2">K.B.N. College, Vijayawada</p><p className="text-slate-400 mt-3">CGPA: 8.3 / 10</p></Reveal></div></Section>
-<Section id="certifications" kicker="06 / Learning" title="Certifications"><div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">{certifications.map((name,i)=><Reveal key={name} className="glass rounded-2xl p-6"><span className="text-violet-400 font-mono text-sm">0{i+1}</span><h3 className="font-semibold mt-4 leading-7">{name}</h3></Reveal>)}</div></Section>
+</a></div><div className="flex justify-center lg:justify-start gap-5 mt-8 lg:mt-10 text-slate-400">{profile.github&&<a aria-label="GitHub" href={profile.github} target="_blank" rel="noopener noreferrer" className="hover:text-white"><Github/></a>}{profile.linkedin&&<a aria-label="LinkedIn" href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-white"><Linkedin/></a>}{profile.email&&<a aria-label="Email" href={'mailto:'+profile.email} className="hover:text-white"><Mail/></a>}</div></Reveal><Reveal className="relative mx-auto w-full max-w-sm lg:max-w-none flex justify-center lg:block mt-2 lg:mt-0"><div className="absolute -inset-4 rounded-[2.5rem] bg-violet-500/20 blur-3xl"/><img src="/portrait.webp" alt="Professional portrait of Behara Sai Abhilash" className="relative w-full max-w-[180px] sm:max-w-[260px] lg:max-w-[340px] aspect-[4/5] object-cover object-top rounded-[2rem] border border-violet-400/30 shadow-2xl shadow-violet-950/40"/></Reveal></div></section>
+<Section id="about" kicker="01 / About" title="A little about me"><Reveal className="grid md:grid-cols-[1.5fr_1fr] gap-10 items-center"><div className="space-y-5"><p className="text-slate-300 text-base sm:text-lg leading-8">I'm an MCA 2026 graduate focused on building practical and reliable software. I develop full-stack applications using React, Python, Java, JavaScript, Node.js, and AWS cloud services.</p><p className="text-slate-400 text-base leading-8">Through internships and real-world projects, I've gained hands-on experience in REST API development, database integration, authentication, and cloud deployment. I enjoy solving problems and continuously improving my technical skills.</p><div className="flex flex-wrap gap-3 pt-2">{["Full-Stack Development","Backend Development","AWS Cloud"].map(skill=><span key={skill} className="text-xs sm:text-sm text-violet-200 bg-violet-400/10 border border-violet-400/20 px-4 py-2 rounded-full">{skill}</span>)}</div></div><div className="glass rounded-2xl p-7 border border-white/10"><p className="text-xs uppercase tracking-widest text-violet-400 mb-5">Education Overview</p><h3 className="text-lg font-semibold text-slate-100">Master of Computer Applications</h3><p className="text-sm text-slate-400 mt-2">Andhra Loyola College, Vijayawada</p><div className="border-t border-white/10 mt-6 pt-5 space-y-4"><div className="flex justify-between items-center"><span className="text-sm text-slate-400">Graduated</span><span className="text-sm font-medium text-slate-100">2026</span></div><div className="flex justify-between items-center"><span className="text-sm text-slate-400">CGPA</span><span className="text-sm font-semibold text-violet-300">9.03 / 10</span></div><div className="flex justify-between items-center gap-3"><span className="text-sm text-slate-400">Focus</span><span className="text-sm text-slate-200 text-right">Full Stack · Backend · Cloud</span></div></div></div></Reveal></Section>
+<Section id="skills" kicker="02 / Toolbox" title="Technologies I work with"><Reveal><div className="toolbox-shell"><div className="toolbox-tabs" role="group" aria-label="Technology categories">{Object.keys(skills).map(category=><button type="button" key={category} onClick={()=>setActiveSkill(category)} aria-pressed={activeSkill===category} className={'toolbox-tab '+(activeSkill===category?'is-active':'')}>{category}</button>)}</div><div className="toolbox-topline"><span>{activeSkill}</span><span>{skills[activeSkill].length} technologies</span></div><div className="toolbox-grid" key={activeSkill}>{skills[activeSkill].map(item=><div className="toolbox-item" key={item}><div className="toolbox-icon"><SkillIcon name={item}/></div><span>{item}</span></div>)}</div></div></Reveal></Section>
+
+<Section id="projects" kicker="03 / Selected work" title="Projects I've built">
+  <div className="project-list">
+    {projects.map((project) => (
+      <Reveal key={project.number}>
+        <article className="project-row">
+          <a href={project.demo} target="_blank" rel="noopener noreferrer" className="project-preview" aria-label={`Open live demo for ${project.name}`}>
+            <img src={project.image} alt={`${project.name} application screenshot`} loading="lazy" />
+          </a>
+          <div className="project-details">
+            <span className="project-eyebrow">{project.number} / {project.type}</span>
+            <h3 className="project-heading">{project.name}</h3>
+            <p className="project-summary">{project.description}</p>
+            <p className="project-technologies">{project.stack.join('  ·  ')}</p>
+            <div className="project-actions">
+              <a href={project.github} target="_blank" rel="noopener noreferrer"><Github size={16} /> Source Code</a>
+              <a href={project.demo} target="_blank" rel="noopener noreferrer"><ExternalLink size={16} /> Live Demo</a>
+              {project.gallery?.length > 1 && <a href={project.gallery[1]} target="_blank" rel="noopener noreferrer"><ExternalLink size={16} /> Extension</a>}
+            </div>
+          </div>
+        </article>
+      </Reveal>
+    ))}
+  </div>
+</Section>
+<Section id="experience" kicker="04 / Experience" title="Learning by building"><div className="experience-timeline">{internships.map((item,i)=><Reveal key={item.role} className="experience-entry"><span className="experience-dot" aria-hidden="true"/><article className="experience-panel"><div className="experience-head"><span className="experience-date">{item.date}</span><span className="experience-index">0{i+1}</span></div><div className="experience-heading"><BriefcaseBusiness size={20} className="text-violet-400 shrink-0" aria-hidden="true"/><h3>{item.role}</h3></div><p className="experience-company">{item.company}</p><p className="experience-description">{item.description}</p></article></Reveal>)}</div></Section>
+<Section id="education" kicker="05 / Education" title="Academic background"><div className="grid md:grid-cols-2 gap-5"><Reveal className="glass rounded-2xl p-6 sm:p-7 flex flex-col"><div className="flex items-center justify-between mb-5"><div className="w-11 h-11 rounded-xl border border-violet-400/25 bg-violet-400/10 flex items-center justify-center text-violet-300"><GraduationCap size={23}/></div><span className="text-xs sm:text-sm text-violet-300">Aug 2024 – Jul 2026</span></div><h3 className="text-lg sm:text-xl font-bold text-slate-100 leading-snug">Master of Computer Applications (MCA)</h3><p className="text-sm sm:text-base text-slate-400 mt-3">Andhra Loyola College (Autonomous), Vijayawada</p><div className="mt-auto pt-6"><div className="border-t border-white/10 pt-4 flex items-center justify-between"><span className="text-sm text-slate-400">CGPA</span><span className="font-semibold text-violet-300">9.03 / 10</span></div></div></Reveal><Reveal className="glass rounded-2xl p-6 sm:p-7 flex flex-col"><div className="flex items-center justify-between mb-5"><div className="w-11 h-11 rounded-xl border border-violet-400/25 bg-violet-400/10 flex items-center justify-center text-violet-300"><GraduationCap size={23}/></div><span className="text-xs sm:text-sm text-violet-300">Nov 2021 – May 2024</span></div><h3 className="text-lg sm:text-xl font-bold text-slate-100 leading-snug">B.Sc. — Computer Science, Mathematics &amp; Physics</h3><p className="text-sm sm:text-base text-slate-400 mt-3">K.B.N. College, Vijayawada</p><div className="mt-auto pt-6"><div className="border-t border-white/10 pt-4 flex items-center justify-between"><span className="text-sm text-slate-400">CGPA</span><span className="font-semibold text-violet-300">8.3 / 10</span></div></div></Reveal></div></Section>
+<Section id="certifications" kicker="06 / Learning" title="Certifications"><div className="cert-list">{certifications.map((name,i)=><Reveal key={name} className="cert-row"><div className="cert-provider"><img src={certificateProviders[i].logo} alt="" className="cert-logo" loading="lazy" /></div><div className="cert-details"><span className="cert-issuer">{certificateProviders[i].provider}</span><h3>{name}</h3></div><Award size={19} className="cert-award" aria-hidden="true"/></Reveal>)}</div></Section>
 <Section id="contact" kicker="07 / Get in touch" title="Let's build something great"><Reveal className="glass rounded-3xl p-8 sm:p-12 text-center"><h3 className="text-2xl sm:text-3xl font-bold">Have an opportunity in mind?</h3><p className="text-slate-400 max-w-xl mx-auto mt-4 mb-7">I'm interested in entry-level software engineering and full-stack development roles. I'd love to connect.</p>{profile.email?<a href={'mailto:'+profile.email} className="inline-flex gap-2 items-center rounded-xl bg-violet-500 px-6 py-3 font-semibold hover:bg-violet-400"><Mail size={18}/> Say hello</a>:<p className="text-sm text-slate-500">Contact email will appear here once added.</p>}</Reveal></Section></main><footer className="border-t border-white/10 py-8 text-center text-slate-500 text-sm">© {new Date().getFullYear()} {profile.name}. Built with React & curiosity. <a href="#home" className="ml-2 text-violet-300 inline-flex items-center gap-1">Back to top <ArrowDown size={13} className="rotate-180"/></a></footer></div></div>}
 export default App
